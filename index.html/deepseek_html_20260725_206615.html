@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Bibliothèque de l'Afrique - La Terre de Mes Ancêtres</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Cinzel:wght@600&family=Roboto+Slab&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ===== EN-TÊTE AVEC AMBIANCE BIBLIOTHÈQUE ===== -->
+    <header class="library-header">
+        <div class="header-content">
+            <div class="library-icon">📚</div>
+            <h1>BIBLIOTHÈQUE DE L'AFRIQUE</h1>
+            <p class="subtitle">"La Terre de Mes Ancêtres"</p>
+            <div class="header-decoration">
+                <span>✦</span>
+                <span>✦</span>
+                <span>✦</span>
+            </div>
+        </div>
+        <div class="header-bottom">
+            <div class="library-hours">🕐 Ouvert 24h/24 - Accès Gratuit</div>
+            <div class="library-links">
+                <a href="#connexion" class="btn-login">🔐 Se connecter</a>
+                <a href="#creer-compte" class="btn-register">📝 Créer un compte</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="library-nav">
+        <a href="#accueil" class="active">🏠 Accueil</a>
+        <a href="#livres">📖 Livres UNESCO</a>
+        <a href="#dossiers">📁 Dossiers</a>
+        <a href="#pays">🗺️ Pays</a>
+        <a href="#evenements">📅 Événements</a>
+        <a href="#personnages">👤 Personnages</a>
+        <a href="#galerie">🖼️ Galerie</a>
+        <a href="#bibliotheque">🏛️ Bibliothèque</a>
+    </nav>
+
+    <!-- ===== CONTENU PRINCIPAL ===== -->
+    <main class="library-main">
+
+        <!-- ===== SECTION ACCUEIL ===== -->
+        <section id="accueil" class="library-section">
+            <div class="section-header">
+                <h2>🏠 Bienvenue à la Bibliothèque</h2>
+                <div class="section-line"></div>
+            </div>
+            
+            <div class="welcome-card">
+                <div class="welcome-text">
+                    <p>Plongez dans <strong>l'histoire complète de l'Afrique</strong> à travers notre bibliothèque numérique.</p>
+                    <p>Découvrez les <strong>7 tomes de l'Histoire générale de l'Afrique</strong> (UNESCO), des milliers de documents, photos et récits.</p>
+                </div>
+                <div class="welcome-stats">
+                    <div class="stat"><span class="number">54</span><span class="label">Pays</span></div>
+                    <div class="stat"><span class="number">7</span><span class="label">Tomes UNESCO</span></div>
+                    <div class="stat"><span class="number">100+</span><span class="label">Personnages</span></div>
+                    <div class="stat"><span class="number">1000+</span><span class="label">Documents</span></div>
+                </div>
+            </div>
+
+            <!-- ===== COMPTE OBLIGATOIRE ===== -->
+            <div class="login-required" id="connexion">
+                <h3>🔐 Connexion obligatoire</h3>
+                <p>Pour accéder à la bibliothèque, connectez-vous avec votre compte :</p>
+                <div class="login-options">
+                    <button onclick="loginGmail()" class="login-btn gmail">
+                        <span>📧</span> Gmail
+                    </button>
+                    <button onclick="loginIos()" class="login-btn ios">
+                        <span>🍎</span> IOS
+                    </button>
+                    <button onclick="loginWindows()" class="login-btn windows">
+                        <span>🪟</span> Windows
+                    </button>
+                </div>
+                <div class="register-link">
+                    <p>Pas encore de compte ? <a href="#creer-compte" onclick="showRegister()">📝 Créer un compte</a></p>
+                </div>
+                <div id="user-status" style="display:none; color: #2ecc71; margin-top: 10px;">
+                    ✅ Connecté en tant que : <span id="user-name">Utilisateur</span>
+                </div>
+            </div>
+
+            <!-- ===== CRÉATION DE COMPTE ===== -->
+            <div class="register-form" id="creer-compte" style="display:none;">
+                <h3>📝 Créer un compte</h3>
+                <p>Choisissez votre méthode de connexion :</p>
+                <div class="login-options">
+                    <button onclick="registerGmail()" class="login-btn gmail">
+                        <span>📧</span> S'inscrire avec Gmail
+                    </button>
+                    <button onclick="registerIos()" class="login-btn ios">
+                        <span>🍎</span> S'inscrire avec IOS
+                    </button>
+                    <button onclick="registerWindows()" class="login-btn windows">
+                        <span>🪟</span> S'inscrire avec Windows
+                    </button>
+                </div>
+                <button onclick="closeRegister()" class="btn-close">✖ Fermer</button>
+            </div>
+        </section>
+
+        <!-- ===== SECTION LIVRES UNESCO ===== -->
+        <section id="livres" class="library-section">
+            <div class="section-header">
+                <h2>📖 Livres UNESCO - Histoire générale de l'Afrique</h2>
+                <div class="section-line"></div>
+                <p class="section-desc">Collection complète des 7 tomes de l'UNESCO</p>
+            </div>
+            <div class="books-grid" id="books-container">
+                <!-- Chargé par JavaScript -->
+            </div>
+        </section>
+
+        <!-- ===== SECTION DOSSIERS ===== -->
+        <section id="dossiers" class="library-section">
+            <div class="section-header">
+                <h2>📁 Dossiers et archives</h2>
+                <div class="section-line"></div>
+                <p class="section-desc">Photos, images et contenu des livres</p>
+            </div>
+            <div class="dossiers-grid" id="dossiers-container">
+                <!-- Chargé par JavaScript -->
+            </div>
+        </section>
+
+        <!-- ===== SECTION PAYS ===== -->
+        <section id="pays" class="library-section">
+            <div class="section-header">
+                <h2>🗺️ Histoire des pays africains</h2>
+                <div class="section-line"></div>
+                <p class="section-desc">De la création à nos jours, les événements marquants</p>
+            </div>
+            <div class="pays-grid" id="pays-container">
+                <!-- Chargé par JavaScript -->
+            </div>
+        </section>
+
+        <!-- ===== SECTION ÉVÉNEMENTS ===== -->
+        <section id="evenements" class="library-section">
+            <div class="section-header">
+                <h2>📅 Événements marquants</h2>
+                <div class="section-line"></div>
+                <p class="section-desc">Chronologie des grands événements africains</p>
+            </div>
+            <div class="timeline" id="events-container">
+                <!-- Chargé par JavaScript -->
+            </div>
+        </section>
+
+        <!-- ===== SECTION PERSONNAGES ===== -->
+        <section id="personnages" class="library-section">
+            <div class="section-header">
+                <h2>👤 Personnages historiques</h2>
+                <div class="section-line"></div>
+                <p class="section-desc">Les figures qui ont marqué l'histoire de l'Afrique</p>
+            </div>
+            <div class="personnages-grid" id="personnages-container">
+                <!-- Chargé par JavaScript -->
+            </div>
+        </section>
+
+        <!-- ===== SECTION GALERIE ===== -->
+        <section id="galerie" class="library-section">
+            <div class="section-header">
+                <h2>🖼️ Galerie d'images</h2>
+                <div class="section-line"></div>
+                <p class="section-desc">Photos des lieux et événements historiques</p>
+            </div>
+            <div class="galerie-grid" id="galerie-container">
+                <!-- Chargé par JavaScript -->
+            </div>
+        </section>
+
+        <!-- ===== SECTION BIBLIOTHÈQUE ===== -->
+        <section id="bibliotheque" class="library-section">
+            <div class="section-header">
+                <h2>🏛️ La Bibliothèque</h2>
+                <div class="section-line"></div>
+                <p class="section-desc">Ambiance d'une vraie bibliothèque historique</p>
+            </div>
+            <div class="library-ambiance">
+                <div class="shelf">
+                    <div class="shelf-row">
+                        <div class="book" style="background: #8b0000;">📘</div>
+                        <div class="book" style="background: #2c3e50;">📕</div>
+                        <div class="book" style="background: #1a5276;">📗</div>
+                        <div class="book" style="background: #6c3483;">📙</div>
+                        <div class="book" style="background: #0e6655;">📘</div>
+                        <div class="book" style="background: #7b241c;">📕</div>
+                        <div class="book" style="background: #1c2833;">📗</div>
+                        <div class="book" style="background: #935116;">📙</div>
+                    </div>
+                    <div class="shelf-label">📚 Histoire Générale de l'Afrique</div>
+                </div>
+                <div class="library-quote">
+                    <p>"L'histoire de l'Afrique est l'histoire de l'humanité"</p>
+                    <span>— Joseph Ki-Zerbo</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== PIED DE PAGE ===== -->
+    <footer class="library-footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>📚 Bibliothèque de l'Afrique</h4>
+                <p>La Terre de Mes Ancêtres</p>
+                <p>📧 contact@biblioafrique.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>Liens utiles</h4>
+                <a href="#accueil">Accueil</a>
+                <a href="#livres">Livres UNESCO</a>
+                <a href="#pays">Histoire des pays</a>
+            </div>
+            <div class="footer-col">
+                <h4>Sources</h4>
+                <a href="https://www.unesco.org" target="_blank">UNESCO</a>
+                <a href="https://www.jeuneafrique.com" target="_blank">Jeune Afrique</a>
+                <a href="https://www.pixabay.com" target="_blank">Pixabay</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Bibliothèque de l'Afrique - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
